@@ -76,7 +76,7 @@ def V(b,d,dep,a,be,pl):
  ms=G(b,d)
  if not ms:return -W+pl
  if dep<=0:
-  v=EV[0] if d==0 else -EV[0]
+  v=EV[0]+4 if d==0 else -EV[0]+4
   if not ms[0][1]:return v
   for m in ms:
    u=A(b,m);v=max(v,-V(b,1-d,0,-be,-a,pl+1));Z(b,u);a=max(a,v)
@@ -102,7 +102,8 @@ def C(pos,lg):
  EV[0]=E(b)
  ms=G(b,d)
  if len(ms)==1:return "".join(N(s) for s in ms[0][0])
- es=set(lg);best=None;Nn[0]=0;TT.clear()
+ es=set(lg);best=None;Nn[0]=0
+ if len(TT)>200000:TT.clear()
  try:
   for dep in range(1,12):
    cur=None;a=-W
