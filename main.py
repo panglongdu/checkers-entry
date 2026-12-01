@@ -102,8 +102,7 @@ def C(pos,lg):
  EV[0]=E(b)
  ms=G(b,d)
  if len(ms)==1:return "".join(N(s) for s in ms[0][0])
- es=set(lg);best=None;Nn[0]=0
- if len(TT)>200000:TT.clear()
+ es=set(lg);best=None;Nn[0]=0;TT.clear()
  try:
   for dep in range(1,12):
    cur=None;a=-W
