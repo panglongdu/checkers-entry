@@ -42,10 +42,11 @@ def G(b,d):
     t=S[s][k]
     if t>=0 and not b[t]:o.append(((s,t),()))
  return c or o
+# king=200: yardstick matches beat 300 (+~70 Elo) and 130; man=100
 PS=[[0]*5 for _ in range(32)]
 for i in range(32):
  c=4 if 2<=F[i]<=5 and 2<=R[i]<=5 else 0
- PS[i][1]=100+5*R[i]+(6 if R[i]==0 else 0)+c;PS[i][2]=300+c;PS[i][3]=-100-5*(7-R[i])-(6 if R[i]==7 else 0)-c;PS[i][4]=-300-c
+ PS[i][1]=100+5*R[i]+(6 if R[i]==0 else 0)+c;PS[i][2]=200+c;PS[i][3]=-100-5*(7-R[i])-(6 if R[i]==7 else 0)-c;PS[i][4]=-200-c
 EV=[0]
 def E(b):
  s=0
