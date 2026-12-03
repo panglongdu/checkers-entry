@@ -42,7 +42,7 @@ def G(b,d):
     t=S[s][k]
     if t>=0 and not b[t]:o.append(((s,t),()))
  return c or o
-# king=200: yardstick matches beat 300 (+~70 Elo) and 130; man=100
+# king=200; v3: PVS null-window search (yardstick W4 D44 L0 vs v2 over 48 games)
 PS=[[0]*5 for _ in range(32)]
 for i in range(32):
  c=4 if 2<=F[i]<=5 and 2<=R[i]<=5 else 0
@@ -86,8 +86,12 @@ def V(b,d,dep,a,be,pl):
  bm=e[3] if e else 0;kl=K[pl] if pl<64 else (0,0)
  ms.sort(key=lambda m:(m!=bm,m not in kl,-H[m[0][0]*32+m[0][-1]],-len(m[1])))
  be2=-W;bm=ms[0];a0=a
- for m in ms:
-  u=A(b,m);v=-V(b,1-d,dep-1,-be,-a,pl+1);Z(b,u)
+ for i,m in enumerate(ms):
+  u=A(b,m)
+  if i:v=-V(b,1-d,dep-1,-a-1,-a,pl+1)
+  else:v=-V(b,1-d,dep-1,-be,-a,pl+1)
+  if i and a<v<be:v=-V(b,1-d,dep-1,-be,-a,pl+1)
+  Z(b,u)
   if v>be2:be2=v;bm=m
   a=max(a,v)
   if a>=be:
